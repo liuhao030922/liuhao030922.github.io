@@ -8,7 +8,47 @@
     {% if site_description %}
     <meta name="description" content="{{ site_description | strip_html | strip_newlines | escape }}">
     {% endif %}
-    <title>Hao Liu's homepage</title>
+    {%- assign profile = site.data.profile -%}
+    {%- if page.url == "/" -%}
+    {%- assign page_title = profile.primary_name | append: " | CS Ph.D. Student at UIC" -%}
+    {%- else -%}
+    {%- assign page_title = page.title | append: " | " | append: profile.primary_name -%}
+    {%- endif %}
+    <title>{{ page_title | escape }}</title>
+    {%- assign canonical = page.url | replace: "index.html", "" | absolute_url %}
+    <link rel="canonical" href="{{ canonical }}">
+    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+    {% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+    <meta name="author" content="{{ profile.primary_name }}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    {% if site_description %}<meta property="og:description" content="{{ site_description | strip_html | strip_newlines | escape }}">{% endif %}
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ profile.portrait_url | absolute_url }}">
+    <meta name="twitter:card" content="summary">
+    {% if page.url == "/" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ profile.primary_name | jsonify }},
+      "alternateName": {{ profile.secondary_name | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "image": {{ profile.portrait_url | absolute_url | jsonify }},
+      "email": {{ "mailto:" | append: profile.email | jsonify }},
+      "jobTitle": "Ph.D. Student in Computer Science",
+      "description": {{ profile.description | jsonify }},
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Chicago", "url": "https://www.uic.edu/"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sichuan University", "url": "https://www.scu.edu.cn/"},
+      "knowsAbout": ["Large-scale AI systems", "Efficient LLM serving"],
+      "sameAs": [
+        {{ profile.gscholar | jsonify }},
+        {{ profile.github | jsonify }},
+        {{ profile.linkedin | jsonify }}
+      ]
+    }
+    </script>
+    {% endif %}
     <link rel="icon" type="image/jpeg" href="{{ site.data.profile.portrait_url | relative_url }}">
     <link rel="apple-touch-icon" href="{{ site.data.profile.portrait_url | relative_url }}">
 

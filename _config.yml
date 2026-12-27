@@ -13,7 +13,12 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
+title: "Hao Liu"
+url: "https://liuhao030922.github.io" # used for canonical URLs, sitemap and structured data
 baseurl: "" # the subpath of your site, e.g. /blog
+# Paste the content value of Google Search Console's "HTML tag" verification here
+# (alternative to uploading the googleXXXX.html file). Leave empty if unused.
+google_site_verification: ""
 
 # Build settings
 markdown: kramdown
